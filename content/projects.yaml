@@ -1,0 +1,59 @@
+# ─────────────────────────────────────────────────────────────
+# Selected Projects：每個 "- title:" 開頭的區塊是一張全寬卡片，照順序顯示，
+# 圖片會自動左右交替（第 1 張圖在左、第 2 張圖在右……）。
+# 要加新專案：複製一整個區塊貼在最下面，改內容即可。
+#
+#   number:    卡片編號（01、02…）
+#   featured:  true → 顯示 Featured 標籤
+#   image:     圖片放在 public/img/projects/，這裡寫檔名
+#              （.svg 會直接嵌入頁面，可跟著深淺色切換）
+#   caption:   圖說（可省略）
+#   zoom:      true → 圖片旁出現「Enlarge figure」按鈕，可放大看
+#   approach:  可展開的「Analysis approach」條列（可省略）
+#   links:     按鈕；沒有就整段刪掉
+# ─────────────────────────────────────────────────────────────
+
+- number: "01"
+  title: Solubility Distribution Toolkit
+  featured: true
+  category: Scientific Software Development
+  image: toolkit-overview.svg
+  zoom: true
+  image_alt: >-
+    Workflow: 1-octanol–water partitioning gives the aqueous-phase fraction, which is inverted
+    into a solubility distribution and then used in Köhler theory to predict water uptake and
+    cloud activation.
+  text: >-
+    I developed the original inversion code in MATLAB and C, then designed the Python toolkit’s
+    modular structure and used Claude to help translate the code. The app estimates solubility
+    distributions from experimental data, quantifies uncertainty with Monte Carlo simulations,
+    and predicts how particles take up water and form cloud droplets. Calculations run in the
+    browser through Pyodide.
+  tags: [Python, Pyodide, JavaScript, NNLS, Monte Carlo, Köhler Theory]
+  links:
+    - label: Open the app
+      href: https://sol-dist-toolkit.vercel.app/#/spectra
+      primary: true
+    - label: GitHub
+      href: https://github.com/leew0135/solubility-dist-toolkit
+    - label: Method papers (5)
+      href: "#method-papers"
+
+- number: "02"
+  title: Local Emissions or Regional Transport?
+  category: Air Quality Analysis · Taichung, Taiwan
+  image: taichung-transport.svg
+  image_alt: Wind carries emissions from coastal sources toward urban and inland monitoring sites.
+  caption: Conceptual illustration of the analysis, not to scale.
+  zoom: true
+  text: >-
+    How much of the air pollution measured in Taichung comes from nearby sources, and how much
+    travels inland from the coast? I compared hourly industrial emissions with air quality
+    observations across monitoring stations, accounting for wind direction and travel time. I
+    also tested how adjusting for wind speed affected the apparent relationship between
+    emissions and measured concentrations.
+  tags: [Time Series, Spatial Analysis, CEMS, Sensitivity Analysis]
+  approach:
+    - Align hourly emissions, weather observations, and air quality measurements across stations.
+    - Identify downwind periods and account for the time it takes air to travel from sources to monitoring sites.
+    - Compare results with and without wind-speed normalization to check whether the interpretation changes.

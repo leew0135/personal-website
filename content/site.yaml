@@ -1,0 +1,75 @@
+# ─────────────────────────────────────────────────────────────
+# 網站基本資料：名字、開頭文字、About、數字列、連結
+# 改完存檔，push 到 GitHub，Vercel 會自動更新網站。
+# ─────────────────────────────────────────────────────────────
+
+name: Wen-Chien Lee
+title_tag: Wen-Chien Lee · Environmental Data Scientist
+description: >-
+  Wen-Chien Lee is an environmental data scientist with a PhD in atmospheric chemistry,
+  working on source apportionment, inverse modeling, and aerosol–cloud interactions.
+
+location: San Francisco Bay Area
+
+# 公開信箱（網頁上會用程式組起來，避免被爬蟲抓去寄垃圾信）
+email_user: lee820617
+email_domain: gmail.com
+
+# 開頭（Hero）
+hero:
+  eyebrow: Environmental data science
+  subtitle:
+    - Environmental Data Scientist
+    - PhD in Atmospheric Chemistry
+  line: >-
+    I build models and software to trace the sources of air pollution and predict how
+    airborne particles interact with water.
+  chips:
+    - Scientific Computing
+    - Statistical Modeling
+    - Air Quality Analytics
+    - Atmospheric Chemistry
+
+# 大頭照：把照片存成下面這個路徑就會自動使用；沒有檔案或載入失敗時顯示姓名縮寫 WL
+portrait: img/portrait.jpg
+# 開頭背景照片：把照片放到 public/img/hero.jpg 就會自動使用；沒有的話用深色星空漸層
+
+# 開頭下方的數字列
+stats:
+  - n: "6"
+    label: countries
+  - n: "7"
+    label: institutions
+  - n: "8"
+    label: peer-reviewed papers
+  - n: "1"
+    label: open-source web app
+
+# 下載檔案（放在 public/files/ 裡）
+resume_pdf: files/Wen-Chien_Lee_resume.pdf
+cv_pdf: files/Wen-Chien_Lee_CV.pdf
+
+# 學術與社群連結（開頭和 Contact 都會顯示）
+links:
+  - label: GitHub
+    href: https://github.com/leew0135
+  - label: LinkedIn
+    href: https://www.linkedin.com/in/wen-chien-lee/
+  - label: Google Scholar
+    href: https://scholar.google.com/citations?user=7_NEHAgAAAAJ&hl=en
+  - label: ORCID
+    href: https://orcid.org/0000-0001-7733-8091
+
+# About（每一段是一個項目）
+about:
+  heading: From field and lab data to answers about the air we breathe
+  paragraphs:
+    - >-
+      I am based in the San Francisco Bay Area and hold a PhD in atmospheric chemistry. My work
+      sits where laboratory experiments, field data, and computation meet: aerosol mass
+      spectrometry, constrained inversions, Bayesian isotope mixing models, and back-trajectory
+      analysis, all aimed at questions about air quality and climate.
+    - >-
+      Over the past decade I have worked at seven institutions in six countries across Asia,
+      Europe, and North America. I like problems where the data is messy and the domain knowledge
+      matters.

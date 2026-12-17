@@ -1,0 +1,18 @@
+# ─────────────────────────────────────────────────────────────
+# Beyond research：每個區塊一張小卡。link 可以省略。
+# ─────────────────────────────────────────────────────────────
+
+- heading: Piano
+  text: NTU Piano Club
+  # ↓ 放上 YouTube 網址後，卡片會出現 "Watch on YouTube" 按鈕
+  # link: https://www.youtube.com/watch?v=...
+  # link_label: Watch on YouTube
+
+- heading: Floral art
+  text: Garden Feeling Diploma, Académie d’Art Floral Français (2026)
+
+- heading: Running
+  text: 2018 Nagoya Women’s Marathon finisher
+
+- heading: Languages
+  text: Mandarin (native), English (fluent); learning Japanese, German, and Spanish

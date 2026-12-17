@@ -1,0 +1,29 @@
+# ─────────────────────────────────────────────────────────────
+# Research：每個區塊是一張研究卡片。圖片放在 public/img/pubs/ 或 public/img/projects/
+# ─────────────────────────────────────────────────────────────
+
+heading: Two data problems I work on
+
+cards:
+  - label: Inverse modeling
+    title: Predicting how organic aerosol takes up water
+    image: img/pubs/est-2022.png
+    image_alt: Graphical abstract of the 2022 ES&T paper on water solubility distributions and hygroscopicity.
+    text: >-
+      I retrieve solubility distributions of water-soluble organic matter from 1-octanol–water
+      partitioning and aerosol mass spectrometry data with a constrained inversion, then couple
+      them to Köhler theory to explain hygroscopic growth and cloud activation measured by
+      HTDMA and CCNC.
+    tags: [MATLAB, NNLS, Köhler theory, AMS data]
+    papers: AS&T 2017, 2020 · ES&T 2019, 2022, 2023
+
+  - label: Source apportionment
+    title: Tracing where reactive nitrogen comes from
+    image: img/pubs/acp-2026.png
+    image_alt: Graphical abstract of the 2026 ACP paper on reactive nitrogen in Taiwan mountain forests.
+    text: >-
+      I combine size-resolved δ¹⁵N and δ¹⁸O of particulate nitrate and ammonium with Bayesian
+      isotope mixing models, PMF, and back-trajectory analysis to separate emission sources and
+      transport pathways of reactive nitrogen in Taiwan.
+    tags: [MixSIAR, PMF, HYSPLIT, PSCF / CWT]
+    papers: ACP 2026 · one manuscript in preparation

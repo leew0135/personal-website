@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────
+# 論文的額外設定（key 對應 publications.bib 裡 @article{key, 的 key）
+#   thumb:  圖片路徑（放在 public/img/pubs/）；沒有就顯示期刊縮寫和年份
+#   method: true → 標記為方法論文（Toolkit 的五篇）
+# 期刊縮寫在最下面 journal_abbrev 設定
+# ─────────────────────────────────────────────────────────────
+
+papers:
+  lee2026size:
+    thumb: img/pubs/acp-2026.png
+  lee2023accounting:
+    thumb: img/pubs/est-2023.png
+    method: true
+  lee2022water:
+    thumb: img/pubs/est-2022.png
+    method: true
+  lee2020inversion:
+    method: true
+  lee2019polarity:
+    thumb: img/pubs/est-2019.png
+    method: true
+  kuwata20171:
+    method: true
+
+my_name: Wen-Chien Lee
+
+journal_abbrev:
+  Atmospheric Chemistry and Physics: ACP
+  Environmental Science & Technology: ES&T
+  Aerosol Science and Technology: AS&T

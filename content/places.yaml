@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────────────────────
+# 世界地圖上的點：研究與訪學機構的所在地（遠距職務也以機構所在地標示），
+# 加上目前居住地（now: true，橘色點）。
+# route 是金色虛線的連線順序（依時間）。
+# label_side：標籤放在點的哪一側（left / right / top / bottom），避免互相重疊。
+# ─────────────────────────────────────────────────────────────
+
+places:
+  taipei:
+    label: Taipei
+    lat: 25.03
+    lon: 121.56
+    label_side: right
+    roles:
+      - BS, National Taiwan University · 2011–2015
+      - Postdoc, National Taiwan University · 2024–present (remote)
+  singapore:
+    label: Singapore
+    lat: 1.35
+    lon: 103.82
+    label_side: right
+    roles:
+      - Visiting Student, Earth Observatory of Singapore · 2014
+      - PhD, Nanyang Technological University · 2015–2019
+  cambridge:
+    label: Cambridge, MA
+    lat: 42.37
+    lon: -71.11
+    label_side: right
+    roles:
+      - Visiting Student, Harvard University · 2017
+  nagoya:
+    label: Nagoya
+    lat: 35.18
+    lon: 136.91
+    label_side: right
+    roles:
+      - Visiting Student, Nagoya University · 2019
+  beijing:
+    label: Beijing
+    lat: 39.90
+    lon: 116.40
+    label_side: top
+    roles:
+      - Postdoc, Peking University · 2019–2021
+  mainz:
+    label: Mainz
+    lat: 49.99
+    lon: 8.25
+    label_side: top
+    roles:
+      - Postdoc, Max Planck Institute for Chemistry · 2022–2023
+  guangzhou:
+    label: Guangzhou
+    lat: 23.13
+    lon: 113.26
+    label_side: left
+    roles:
+      - Postdoc, Guangzhou Institute of Geochemistry · 2023–2024
+  bayarea:
+    label: SF Bay Area
+    lat: 37.56
+    lon: -122.32
+    label_side: right
+    now: true
+    roles:
+      - Based here
+
+route: [taipei, singapore, cambridge, nagoya, beijing, mainz, guangzhou, taipei, bayarea]

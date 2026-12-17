@@ -1,0 +1,130 @@
+# ─────────────────────────────────────────────────────────────
+# 經歷、學歷、技能、會議報告、獎項、教學、服務、志工
+# 新的放最上面（網站照這裡的順序顯示）
+# ─────────────────────────────────────────────────────────────
+
+positions:
+  - when: 2024–present
+    where: Taipei, Taiwan (remote)
+    org: National Taiwan University
+    role: Postdoctoral Fellow, Department of Atmospheric Sciences
+  - when: 2023–2024
+    where: Guangzhou, China
+    org: Guangzhou Institute of Geochemistry, CAS
+    role: Postdoctoral Fellow
+  - when: 2022–2023
+    where: Mainz, Germany
+    org: Max Planck Institute for Chemistry
+    role: Postdoctoral Fellow, Minerva Research Group
+  - when: 2019–2021
+    where: Beijing, China
+    org: Peking University
+    role: Postdoctoral Fellow, Atmospheric and Oceanic Sciences
+  - when: "2019"
+    where: Nagoya, Japan
+    org: Nagoya University
+    role: Visiting Student, Institute for Space-Earth Environmental Research
+  - when: "2017"
+    where: Cambridge, MA, USA
+    org: Harvard University
+    role: Visiting Student, School of Engineering and Applied Sciences
+  - when: "2014"
+    where: Singapore
+    org: Earth Observatory of Singapore, NTU
+    role: Visiting Student · peat combustion experiments
+
+education:
+  - degree: PhD, Atmospheric Chemistry
+    school: Nanyang Technological University
+    year: "2019"
+  - degree: BS, Atmospheric Sciences
+    school: National Taiwan University
+    year: "2015"
+
+skills_data:
+  - Python
+  - R
+  - MATLAB
+  - Bayesian mixing models (MixSIAR)
+  - PMF
+  - Inverse modeling (NNLS)
+  - Back trajectories (HYSPLIT)
+  - Trajectory clustering
+  - PSCF / CWT (openair)
+  - Igor Pro
+
+skills_instruments:
+  - ToF-AMS
+  - ToF-ACSM
+  - SMPS
+  - HTDMA
+  - CCNC
+  - Aerosol optical tweezers
+  - Oxidation flow reactor
+
+# 會議報告：file 是 public/files/talks/ 裡的檔名；沒有檔案就整行刪掉
+conferences:
+  - date: Jul 2025
+    title: Source apportionment and evolution of reactive nitrogen in an East Asian mountain forest
+    where: AOGS Annual Meeting, Singapore
+    kind: Oral
+    file: AOGS_2025.pdf
+    button: Slides
+  - date: Apr 2025
+    title: Source apportionment and evolution of reactive nitrogen in an East Asian mountain forest
+    where: EGU General Assembly, Vienna
+    kind: Oral
+    file: EGU_2025.pdf
+    button: Slides
+  - date: Oct 2018
+    title: Determining polarity distribution of organic matters by the 1-octanol–water partitioning method
+    where: IGAC Science Conference, Takamatsu
+    kind: Poster
+    file: IGAC_2018.pdf
+    button: Poster
+  - date: Oct 2017
+    title: Determining water solubility distribution of organic matters
+    where: AAAR Annual Conference, Raleigh
+    kind: Oral
+    file: AAAR_2017.pdf
+    button: Slides
+
+# 撰寫中的論文（顯示在 Publications 的「Manuscript in preparation」小標題下，不計入已發表篇數）
+in_preparation:
+  # ↓ 暫定標題，請換成你的 working title
+  - title: Sources and transport of size-resolved particulate reactive nitrogen at an urban site in Taichung, Taiwan
+    authors: Wen-Chien Lee et al.
+    note: PMF, MixSIAR, trajectory clustering, PSCF / CWT
+
+# 最下面一排的四欄清單
+extras:
+  - heading: Awards
+    items:
+      - name: Singapore International Graduate Award (SINGA)
+        when: 2015–2019
+      - name: BICESAT Post-Doctoral Fellowship, Peking University
+        when: 2019–2021
+      - name: Dr. Stephen Riady Geoscience Scholarship
+        when: 2017–2018
+      - name: NTU International Research Fellowship
+        when: "2014"
+  - heading: Teaching
+    items:
+      - name: Guest Lecturer, National Yang Ming Chiao Tung University
+        when: "2023"
+      - name: Teaching Assistant, chemistry labs (ion chromatography, fluoride ISE), NTU Singapore
+        when: 2017–2019
+      - name: Teaching Assistant, Introduction to Atmospheric Chemistry, NTU Singapore
+        when: 2017–2018
+  - heading: Service
+    items:
+      - name: Reviewer, Atmospheric Chemistry and Physics
+        when: 2026–present
+      - name: "Reviewer, JGR: Atmospheres"
+        when: 2025–present
+      - name: Reviewer, Atmospheric Pollution Research
+        when: 2025–present
+  - heading: Volunteer
+    items:
+      - name: Research Scientist, Sustainability of Sustainability (SOS)
+        when: 2026–present
