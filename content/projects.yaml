@@ -61,5 +61,5 @@
     - label: Read the case study
       href: projects/taichung
       primary: true
-    # - label: GitHub
-    #   href: https://github.com/leew0135/TC_202311
+    - label: GitHub
+      href: https://github.com/leew0135/TC_202311

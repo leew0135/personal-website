@@ -22,11 +22,10 @@ stats:
   - n: "4 of 4"
     label: largest SO₂ peaks coincided with harbor emission episodes, in about 3% of hours
 
-# 程式碼 repo 推上去之後，把下面三行的 # 拿掉就會出現 GitHub 按鈕
 links:
-  # - label: Code on GitHub
-  #   href: https://github.com/leew0135/TC_202311
-  #   primary: true
+  - label: Code on GitHub
+    href: https://github.com/leew0135/TC_202311
+    primary: true
   - label: ← All projects
     href: /#projects
 
