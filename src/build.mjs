@@ -21,6 +21,7 @@ const cv = load('cv.yaml');
 const beyond = load('beyond.yaml');
 const geo = load('places.yaml');
 const pubx = load('publications-extra.yaml');
+const caseStudies = fs.readdirSync(path.join(ROOT, 'content')).filter((f) => /^case-.*\.yaml$/.test(f)).map(load);
 const bib = parseBib(fs.readFileSync(C('publications.bib'), 'utf8'));
 
 // ── helpers ───────────────────────────────────────────────
@@ -239,36 +240,39 @@ const contactHtml = `
 
 // ── Page ──────────────────────────────────────────────────
 const nav = [['about', 'About'], ['projects', 'Projects'], ['research', 'Research'], ['publications', 'Publications'], ['experience', 'Experience'], ['beyond', 'Beyond research'], ['contact', 'Contact']];
-const html = `<!doctype html>
+// base = '' for the home page, '../' for pages one folder down
+const pageHead = ({ title, description, base = '', type = 'website' }) => `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(site.title_tag)}</title>
-<meta name="description" content="${esc(site.description)}">
-<meta property="og:title" content="${esc(site.title_tag)}">
-<meta property="og:description" content="${esc(site.description)}">
-<meta property="og:type" content="website">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="${type}">
+<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t='light';document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add('js');})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<a class="skip" href="#about">Skip to content</a>
+<link rel="stylesheet" href="${base}styles.css">
+</head>`;
+const pageNav = (base = '', skipTo = '#about') => `<body>
+<a class="skip" href="${skipTo}">Skip to content</a>
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand nb" href="#top">${esc(site.name)}</a>
+    <a class="brand nb" href="${base || ''}#top">${esc(site.name)}</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    <nav id="nav-links" aria-label="Sections"><ul>${nav.map(([id, l]) => `<li><a class="nb" href="#${id}">${l}</a></li>`).join('')}</ul></nav>
+    <nav id="nav-links" aria-label="Sections"><ul>${nav.map(([id, l]) => `<li><a class="nb" href="${base}#${id}">${l}</a></li>`).join('')}</ul></nav>
     <button class="theme-btn" aria-label="Switch between light and dark mode">
       <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
     </button>
   </div>
-</header>
+</header>`;
+const html = `${pageHead({ title: site.title_tag, description: site.description })}
+${pageNav()}
 <main>
 ${hero}
 ${about}
@@ -284,6 +288,67 @@ ${contactHtml}
 </html>
 `;
 
+
+// ── Case study pages (content/case-*.yaml → /projects/<slug>) ──
+// inline markdown: **bold** and [text](url), applied after escaping
+const md = (t) => esc(t)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, l, u) => `<a href="${u}"${ext(u.replace(/&amp;/g, '&'))}>${l}</a>`);
+const caseFigure = (cs, key, base) => {
+  const f = cs.figures[key];
+  return `
+      <figure class="cs-fig reveal" id="fig-${esc(key)}">
+        <a class="cs-fig-img" href="${base}${esc(f.src)}" target="_blank" rel="noopener" aria-label="Open full-size ${esc(f.title)} in a new tab"><img src="${base}${esc(f.src)}" alt="${esc(f.alt)}" width="${f.width}" height="${f.height}" loading="lazy"></a>
+        <figcaption>${md(f.caption)} <a class="cs-full" href="${base}${esc(f.src)}" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+      </figure>`;
+};
+const caseSection = (cs, s, base) => {
+  let body = '';
+  if (s.paragraphs) body += s.paragraphs.map((p) => `<p>${md(p)}</p>`).join('');
+  if (s.facts) body += `<dl class="cs-facts">${s.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  if (s.steps) body += `<ol class="cs-steps">${s.steps.map((t) => `<li>${md(t)}</li>`).join('')}</ol>`;
+  if (s.bullets) body += `<ul class="cs-bullets">${s.bullets.map((t) => `<li>${md(t)}</li>`).join('')}</ul>`;
+  if (s.findings) body += s.findings.map((f) => `<div class="cs-finding"><p>${md(f.text)}</p></div>${f.figure ? caseFigure(cs, f.figure, base) : ''}`).join('');
+  return `
+    <section id="${esc(s.id)}" class="cs-section reveal">
+      <h2>${esc(s.heading)}</h2>
+      ${body}
+    </section>`;
+};
+const casePage = (cs) => {
+  const base = '../';
+  return `${pageHead({ title: `${cs.title} · ${site.name}`, description: cs.description, base, type: 'article' })}
+${pageNav(base, '#question')}
+<main class="cs">
+<section class="cs-hero">
+  <div class="wrap cs-narrow">
+    <p class="cs-back"><a href="${base}#projects">← Projects</a></p>
+    ${eyebrow(cs.eyebrow)}
+    <h1>${esc(cs.title)}</h1>
+    <p class="cs-answer">${md(cs.answer)}</p>
+    <div class="actions">${cs.links.map((l) => button(l)).join('')}</div>
+  </div>
+  <div class="wrap"><div class="cs-stats">${cs.stats.map((st) => `
+    <div class="cs-stat"><span class="cs-stat-n">${esc(st.n)}</span><span class="cs-stat-l">${md(st.label)}</span></div>`).join('')}
+  </div></div>
+</section>
+<div class="wrap cs-narrow">
+  ${cs.sections.map((s) => caseSection(cs, s, base)).join('')}
+  <section id="tools" class="cs-section reveal">
+    <h2>Tools</h2>
+    ${tags(cs.tools)}
+    <div class="actions cs-end">${cs.links.map((l) => button(l)).join('')}</div>
+    <p class="cs-source">${md(cs.source_note)}</p>
+  </section>
+</div>
+</main>
+<footer class="cs-foot"><div class="wrap">© ${new Date().getFullYear()} ${esc(site.name)} · <a href="${base}#contact">Contact</a></div></footer>
+<script src="${base}main.js" defer></script>
+</body>
+</html>
+`;
+};
+
 // ── Write dist/ ───────────────────────────────────────────
 const DIST = path.join(ROOT, 'dist');
 fs.rmSync(DIST, { recursive: true, force: true });
@@ -291,4 +356,6 @@ fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(DIST, 'styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'main.js'), path.join(DIST, 'main.js'));
 fs.writeFileSync(path.join(DIST, 'index.html'), html);
-console.log(`Built dist/index.html · ${articles.length} articles · ${projects.length} projects`);
+fs.mkdirSync(path.join(DIST, 'projects'), { recursive: true });
+for (const cs of caseStudies) fs.writeFileSync(path.join(DIST, 'projects', `${cs.slug}.html`), casePage(cs));
+console.log(`Built dist/index.html · ${articles.length} articles · ${projects.length} projects · ${caseStudies.length} case studies`);

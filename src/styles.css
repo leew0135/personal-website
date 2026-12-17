@@ -181,6 +181,52 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.35; }
 .tc-mon line { stroke: var(--water); stroke-width: 2.5; }
 .tc-mon circle { fill: var(--water); }
 
+
+/* ── Case study pages (/projects/...) ──────────────────── */
+.cs-narrow { max-width: 880px; }
+.cs-hero { padding: 48px 0 8px; border-bottom: 1px solid var(--line); background: var(--band); }
+.cs-back { font-size: 14px; margin-bottom: 28px; }
+.cs-back a { color: var(--muted); text-decoration: none; }
+.cs-back a:hover { color: var(--gold); }
+.cs-hero h1 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin-bottom: 18px; }
+.cs-answer { font-size: 19px; color: var(--body); margin-bottom: 26px; max-width: 760px; }
+.cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 40px auto 40px; max-width: 880px; }
+.cs-stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.cs-stat-n { font-family: 'DM Serif Display', Georgia, serif; font-size: 40px; line-height: 1; color: var(--gold); }
+.cs-stat-l { font-size: 14px; color: var(--body); line-height: 1.45; }
+.cs-section { padding-top: 56px; color: var(--body); font-size: 17px; display: flex; flex-direction: column; gap: 16px; }
+.cs-section h2 { margin-bottom: 4px; color: var(--text); }
+.cs-section a:not(.btn) { color: var(--gold); }
+.cs-section strong { color: var(--text); }
+.cs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 0; }
+.cs-facts div { border-left: 3px solid var(--gold); padding: 4px 0 4px 14px; }
+.cs-facts dt { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cs-facts dd { margin: 2px 0 0; font-size: 15px; color: var(--text); }
+.cs-steps { counter-reset: step; display: flex; flex-direction: column; gap: 14px; }
+.cs-steps li { counter-increment: step; position: relative; padding-left: 48px; }
+.cs-steps li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-btn); color: var(--on-gold); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.cs-bullets { display: flex; flex-direction: column; gap: 14px; }
+.cs-bullets li { position: relative; padding-left: 22px; }
+.cs-bullets li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.cs-finding { border-left: 3px solid var(--gold); padding: 2px 0 2px 18px; }
+.cs-fig { margin: 8px 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.cs-fig-title { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 12px; }
+.cs-fig-img { display: block; background: #fff; border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+.cs-fig-img img { width: 100%; height: auto; }
+.cs-fig figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; line-height: 1.55; }
+.cs-full { white-space: nowrap; font-weight: 500; }
+.cs-end { margin-top: 8px; }
+.cs-source { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+.cs-source a { color: var(--muted); }
+.cs-foot { padding: 48px 0 40px; font-size: 13px; color: var(--muted); }
+.cs-foot a { color: var(--gold); }
+@media (max-width: 760px) {
+  .cs-stats { grid-template-columns: 1fr; }
+  .cs-facts { grid-template-columns: 1fr; }
+  .cs-section { font-size: 16px; padding-top: 44px; }
+  .cs-fig { padding: 10px; }
+}
+
 /* ── Research ──────────────────────────────────────────── */
 .research-media { height: 240px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 12px; border-bottom: 1px solid var(--line); }
 .research-media img { max-height: 100%; width: auto; object-fit: contain; }

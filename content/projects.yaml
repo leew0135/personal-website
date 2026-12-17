@@ -52,8 +52,14 @@
     observations across monitoring stations, accounting for wind direction and travel time. I
     also tested how adjusting for wind speed affected the apparent relationship between
     emissions and measured concentrations.
-  tags: [Time Series, Spatial Analysis, CEMS, Sensitivity Analysis]
+  tags: [R, Time Series, Spatial Analysis, CEMS, HYSPLIT, Sensitivity Analysis]
   approach:
     - Align hourly emissions, weather observations, and air quality measurements across stations.
     - Identify downwind periods and account for the time it takes air to travel from sources to monitoring sites.
     - Compare results with and without wind-speed normalization to check whether the interpretation changes.
+  links:
+    - label: Read the case study
+      href: projects/taichung
+      primary: true
+    # - label: GitHub
+    #   href: https://github.com/leew0135/TC_202311

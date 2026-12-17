@@ -1,0 +1,166 @@
+# ─────────────────────────────────────────────────────────────
+# 台中 case study 頁（網址 /projects/taichung）
+# 文字可以用 **粗體** 和 [連結文字](網址)。
+# 圖放在 public/img/projects/taichung/，在段落裡用 figure: F1 這樣插入。
+# ─────────────────────────────────────────────────────────────
+
+slug: taichung
+eyebrow: Case study · Air Quality Analysis · Taichung, Taiwan
+title: Local Emissions or Regional Transport?
+answer: >-
+  Coastal industry adds brief, small sulfur dioxide spikes to the city's air; most of the time,
+  the air at the site reflects local sources rather than the industrial coast.
+description: >-
+  A three-week hourly analysis of public stack-emission and air-quality data in Taichung, Taiwan:
+  how often, and by how much, coastal point sources reach an urban monitoring site.
+
+stats:
+  - n: "14%"
+    label: of daytime hours downwind of the harbor industrial complex
+  - n: "< 1%"
+    label: of nighttime hours downwind of it
+  - n: "4 of 4"
+    label: largest SO₂ peaks coincided with harbor emission episodes, in about 3% of hours
+
+# 程式碼 repo 推上去之後，把下面三行的 # 拿掉就會出現 GitHub 按鈕
+links:
+  # - label: Code on GitHub
+  #   href: https://github.com/leew0135/TC_202311
+  #   primary: true
+  - label: ← All projects
+    href: /#projects
+
+figures:
+  F1:
+    src: img/projects/taichung/taichung_F1_downwind.jpg
+    width: 1800
+    height: 1250
+    title: "Figure 1. Where the site sits relative to the region's main point sources"
+    caption: >-
+      Left: the 19 air-quality monitoring stations in central Taiwan and the sampling site
+      (triangle); the box marks the close-up. Right: the four groups of point sources around the
+      site. Over three weeks of hourly winds, the site was downwind of the Taichung Harbor
+      industrial complex in 13.8% of daytime hours and almost never at night (0.6%); most of the
+      time, winds came from the north, where point-source SO₂ emissions are small. Wedges show
+      each source group's direction (±22.5°) and reach its farthest source. Basemap: Esri World
+      Shaded Relief.
+    alt: >-
+      Two-panel map of central Taiwan's west coast. The left panel shows 19 monitoring stations
+      from Miaoli in the north to Yunlin in the south, with a box around Taichung. The right panel
+      zooms in on the sampling site, with four coloured wedges pointing toward source groups: a
+      large blue wedge to the north (site downwind 63% of daytime and 70% of nighttime hours), an
+      orange wedge toward the harbor complex on the coast to the west-northwest (14% and 0.6%), a
+      yellow wedge toward the Changbin Industrial Zone to the west (3% and 2%), and a small green
+      wedge for nearby basin sources (39% and 26%).
+  F2:
+    src: img/projects/taichung/taichung_F2_timeseries.png
+    width: 1800
+    height: 1700
+    title: Figure 2. Upwind emission index and measured concentrations, hour by hour
+    caption: >-
+      Hourly upwind emission index from stack-monitoring data (a, c; stacked by source group) and
+      measured concentrations at the Xitun station (b, d), 1–22 November 2023. The four highest
+      SO₂ peaks (circled, 3.4–5.6 ppb) all came on stagnant-weather days and coincided with
+      harbor-complex emission episodes. NOₓ follows morning and evening traffic, not the
+      point-source index. Grey bands mark stagnant-weather sampling periods; the dashed line is
+      the 90th percentile of SO₂.
+    alt: >-
+      Four stacked time-series panels for 1–22 November 2023. The SO₂ index panel shows a few
+      short orange harbor-complex spikes on 2, 5, 8 and 9 November. Directly below, the Xitun SO₂
+      line stays around 1–2 ppb but has four circled peaks of 3.4 to 5.6 ppb on those same days.
+      The NOₓ index panel is dominated by blue northern-source contributions. The Xitun NOₓ line
+      shows daily rush-hour peaks that do not line up with the index.
+  F3:
+    src: img/projects/taichung/taichung_F3_diurnal_heatmap.png
+    width: 1800
+    height: 1975
+    title: Figure 3. Daily cycle of SO₂ and NOₓ from the coast to inland
+    caption: >-
+      Average daily cycle of SO₂ and NOₓ at 19 monitoring stations, ordered from the coast to
+      inland, under stagnant and ventilated weather. In stagnant weather, the SO₂ maximum arrives
+      later the farther a station is from the coast (late morning on the coast, afternoon in the
+      Taichung basin, around 17:00 inland), a pattern absent in ventilated weather. NOₓ peaks in
+      the morning rush hour on the coast and in the basin, and in the evening inland and in
+      Miaoli. Inland stations peak around 17:00 in both weather types, so their timing alone is
+      not evidence of transport. Colour shows each hour as a percentage of the station's maximum;
+      numbers at right are mean concentrations (ppb).
+    alt: >-
+      Heatmap grid with 19 station rows in five regions from coast to inland and 24 hourly
+      columns, in four panels: SO₂ and NOₓ, each under stagnant and ventilated weather. In the
+      stagnant SO₂ panel, the darkest cells and peak markers move from about 09–13 h at coastal
+      stations to 13–17 h in the Taichung basin and 17 h inland. In both NOₓ panels, coastal and
+      basin stations peak around 08 h, while inland and northern stations peak in the evening.
+
+sections:
+  - id: question
+    heading: The question
+    paragraphs:
+      - >-
+        Taichung, in central Taiwan, has a large industrial zone around its harbor, about 18 km
+        west of the city, with power generation and steelmaking. Residents and regulators often
+        ask whether the city's air pollution comes from that coast or from sources inside the
+        city, such as traffic. I used three weeks of hourly public data to test how often, and by
+        how much, coastal point sources reach an urban monitoring site.
+
+  - id: data
+    heading: Data
+    paragraphs:
+      - >-
+        All data are public, from Taiwan's Ministry of Environment (MOENV)
+        [Environmental Data Open Platform](https://data.moenv.gov.tw/en), released under the
+        [Open Government Data License, version 1.0](https://data.gov.tw/en/license). I combined
+        hourly stack emissions of sulfur dioxide (SO₂) and nitrogen oxides (NOₓ) from 12
+        industrial facilities with continuous emission monitoring systems (CEMS); hourly SO₂, NOₓ
+        and wind at 19 air-quality monitoring stations; and hourly 24-hour back-trajectories from
+        NOAA's HYSPLIT model. The study window is 1–22 November 2023, matched to 42 day and night
+        sampling periods at an urban site in western Taichung.
+    facts:
+      - [Period, "1–22 November 2023, hourly"]
+      - [Monitoring stations, "19 (SO₂, NOₓ, wind)"]
+      - [Point sources, "12 facilities with CEMS, in 4 groups"]
+      - [Sampling periods, "42 day and night periods (420 hours)"]
+
+  - id: approach
+    heading: Approach
+    steps:
+      - "**Group the sources.** I sorted the facilities into four groups by location: the Taichung Harbor industrial complex, the Changbin Industrial Zone, near-field sources in the Taichung basin, and sources to the north."
+      - "**Count downwind hours.** For each hour, I checked whether the wind blew from a group's direction (± 22.5°) toward the site, leaving out calm hours."
+      - "**Build an upwind emission index.** I summed each group's hourly emissions when the site was downwind, weighted by distance and wind speed and shifted by the estimated travel time, and compared it with measured concentrations."
+      - "**Test the result.** I split the data by weather type (stagnant vs. ventilated, from trajectory clustering) and by day and night, and repeated the analysis with different index definitions, sector widths and calm-wind cutoffs."
+
+  - id: findings
+    heading: What the data show
+    findings:
+      - text: "**The site is rarely downwind of the coast.** Under the northeast monsoon, winds came mostly from the north. The site was downwind of the harbor complex in 13.8% of daytime hours and 0.6% of nighttime hours (Figure 1)."
+        figure: F1
+      - text: "**The harbor complex dominates point-source SO₂, but its average effect is small.** It produced 93% of the CEMS-reported SO₂ in the region. In stagnant weather, when the site was downwind of it, SO₂ was only about 0.4 ppb higher (95% CI −0.1 to +1.2 ppb)."
+      - text: "**The strongest SO₂ spikes are the exception.** The four highest SO₂ peaks at the nearby Xitun station (3.4–5.6 ppb) all came on stagnant-weather afternoons or mornings and coincided with harbor emission episodes (Figure 2). Such episodes covered about 3% of hours."
+        figure: F2
+      - text: "**NOₓ is local.** NOₓ follows the morning and evening rush hours and does not track the point-source index (Figure 2). Across 19 stations, the timing of daily peaks shifts from the coast to inland only for SO₂ in stagnant weather (Figure 3)."
+        figure: F3
+
+  - id: checks
+    heading: What I checked, and the limitations
+    bullets:
+      - "**An index that looks right can mislead.** The emission index divides by wind speed, and so does dilution of local traffic NOₓ. A positive NOₓ correlation in ventilated weather (ρ = 0.43–0.55) disappeared when I used a plain sum of upwind emissions (ρ = 0.15–0.20), so I did not treat it as evidence of transport."
+      - "**The main result holds under other settings.** Widening each source sector from ±22.5° to ±30° raised the daytime share of hours downwind of the harbor complex from 13.8% to 22.4%, while the nighttime share stayed near zero (1.1%); a stricter calm-wind cutoff (1.0 instead of 0.5 m/s) changed it little (13.9% by day, 0% at night)."
+      - "**Some sources are missing from CEMS.** Ships, unmonitored industrial parks and ammonia are not reported, and the large petrochemical complex at Mailiao, more than 50 km to the south, is outside the index. I checked Mailiao separately with back-trajectories: only 4 of 420 hourly trajectories passed within 10 km of it."
+      - "**The record is short.** Three weeks in one season cannot describe a full year, and the downwind statistics are uncertain (the 95% interval for the SO₂ increase includes zero)."
+      - "**Positions are approximate.** Wind comes from a station 3.2 km from the sampling site, and the trajectory starting point differs from the site by about 2.3 km. I did not run a dispersion model, because complex terrain near the coast makes such models unreliable here."
+
+  - id: why
+    heading: Why it matters
+    paragraphs:
+      - >-
+        For this part of Taichung, coastal industry matters mainly in short episodes: a few
+        stagnant-weather daytime hours with westerly winds, not the everyday air. Day-to-day NOₓ,
+        a precursor of fine-particle nitrate, follows local traffic, so local traffic and urban
+        sources are the first place to look for reductions. Because the industrial influence
+        comes in brief episodes, hourly data reveal it while monthly averages hide it.
+
+tools: [R, dplyr, tidyr, ggplot2, openair, sf, patchwork, NOAA HYSPLIT, MOENV open data]
+
+source_note: >-
+  Data: Taiwan Ministry of Environment, [Environmental Data Open Platform](https://data.moenv.gov.tw/en),
+  under the [Open Government Data License, version 1.0](https://data.gov.tw/en/license). Back-trajectories:
+  NOAA HYSPLIT. Basemap in Figure 1: Esri World Shaded Relief. Point sources are shown by group, not by facility.
