@@ -12,7 +12,7 @@ description: >-
 # 網站正式網址（分享預覽圖用）；之後換成自己的網域時改這裡
 url: https://liquidwatercontent.vercel.app
 # 分享到 LinkedIn 等社群時的預覽圖（1200×630）
-og_image: img/og.png
+og_image: img/og-white.png
 
 location: San Francisco Bay Area
 
