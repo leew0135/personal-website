@@ -5,6 +5,8 @@
 # ─────────────────────────────────────────────────────────────
 
 slug: taichung
+# 分享到 LinkedIn 時的預覽圖（1200×630）
+og_image: img/og-taichung.png
 eyebrow: Case study · Air Quality Analysis · Taichung, Taiwan
 title: Local Emissions or Regional Transport?
 answer: >-

@@ -242,7 +242,7 @@ const contactHtml = `
 const nav = [['about', 'About'], ['projects', 'Projects'], ['research', 'Research'], ['publications', 'Publications'], ['experience', 'Experience'], ['beyond', 'Beyond research'], ['contact', 'Contact']];
 // base = '' for the home page, '../' for pages one folder down
 const siteUrl = String(site.url || '').replace(/\/$/, '');
-const pageHead = ({ title, description, base = '', type = 'website', urlPath = '/' }) => `<!doctype html>
+const pageHead = ({ title, description, base = '', type = 'website', urlPath = '/', ogImage = site.og_image, ogAlt = `${site.name} · Environmental Data Scientist` }) => `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -253,11 +253,11 @@ const pageHead = ({ title, description, base = '', type = 'website', urlPath = '
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${type}">${siteUrl ? `
 <meta property="og:url" content="${esc(siteUrl + urlPath)}">
-<link rel="canonical" href="${esc(siteUrl + urlPath)}">` : ''}${siteUrl && site.og_image ? `
-<meta property="og:image" content="${esc(siteUrl + '/' + site.og_image)}">
+<link rel="canonical" href="${esc(siteUrl + urlPath)}">` : ''}${siteUrl && ogImage ? `
+<meta property="og:image" content="${esc(siteUrl + '/' + ogImage)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(site.name)} · Environmental Data Scientist">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t='light';document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add('js');})();</script>
@@ -325,7 +325,7 @@ const caseSection = (cs, s, base) => {
 };
 const casePage = (cs) => {
   const base = '../';
-  return `${pageHead({ title: `${cs.title} · ${site.name}`, description: cs.description, base, type: 'article', urlPath: `/projects/${cs.slug}` })}
+  return `${pageHead({ title: `${cs.title} · ${site.name}`, description: cs.description, base, type: 'article', urlPath: `/projects/${cs.slug}`, ogImage: cs.og_image || site.og_image, ogAlt: `${cs.title} · case study by ${site.name}` })}
 ${pageNav(base, '#question')}
 <main class="cs">
 <section class="cs-hero">
